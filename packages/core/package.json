@@ -1,6 +1,6 @@
 {
   "name": "@agentsconfig/core",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "description": "Shared AI agent configuration engine and framework-neutral guidance",
   "type": "module",
   "license": "MIT",

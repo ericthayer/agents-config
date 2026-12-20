@@ -1,3 +1,10 @@
+## [1.6.2](https://github.com/ericthayer/agents-config/compare/v1.6.1...v1.6.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* publish presets under the [@agentsconfig](https://github.com/agentsconfig) npm scope ([#25](https://github.com/ericthayer/agents-config/issues/25)) ([21ffaf3](https://github.com/ericthayer/agents-config/commit/21ffaf3d1981b8c68c393b9cadb10e71ae44ef0b))
+
 ## [1.6.1](https://github.com/ericthayer/agents-config/compare/v1.6.0...v1.6.1) (2026-10-04)
 
 

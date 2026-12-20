@@ -1,6 +1,6 @@
 {
   "name": "agents-config",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "description": "Compatible React entry point for shared AI agent configuration, with Angular and Vue packages available.",
   "author": "Eric Thayer",
   "license": "MIT",
@@ -32,8 +32,8 @@
     "packages/*"
   ],
   "dependencies": {
-    "@agentsconfig/core": "1.6.1",
-    "@agentsconfig/react": "1.6.1"
+    "@agentsconfig/core": "1.6.2",
+    "@agentsconfig/react": "1.6.2"
   },
   "bin": {
     "agents-init": "bin/agents-init.js",
