@@ -7,11 +7,11 @@ const execute = promisify(execFile);
 const dependencyFields = ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'];
 
 export const releasePackages = [
-  { name: '@agents-config/core', directory: 'packages/core', dependencies: [] },
-  { name: '@agents-config/react', directory: 'packages/react', dependencies: ['@agents-config/core'] },
-  { name: '@agents-config/angular', directory: 'packages/angular', dependencies: ['@agents-config/core'] },
-  { name: '@agents-config/vue', directory: 'packages/vue', dependencies: ['@agents-config/core'] },
-  { name: 'agents-config', directory: '', dependencies: ['@agents-config/core', '@agents-config/react'] },
+  { name: '@agentsconfig/core', directory: 'packages/core', dependencies: [] },
+  { name: '@agentsconfig/react', directory: 'packages/react', dependencies: ['@agentsconfig/core'] },
+  { name: '@agentsconfig/angular', directory: 'packages/angular', dependencies: ['@agentsconfig/core'] },
+  { name: '@agentsconfig/vue', directory: 'packages/vue', dependencies: ['@agentsconfig/core'] },
+  { name: 'agents-config', directory: '', dependencies: ['@agentsconfig/core', '@agentsconfig/react'] },
 ];
 
 export async function runCommand(command, args, options = {}) {
@@ -45,7 +45,7 @@ export async function readRelease(root, version) {
     }
     for (const field of dependencyFields) {
       for (const [name, range] of Object.entries(manifest[field] ?? {})) {
-        if ((names.has(name) || name.startsWith('@agents-config/')) &&
+        if ((names.has(name) || name.startsWith('@agentsconfig/')) &&
             (!pkg.dependencies.includes(name) || range !== version)) {
           throw new Error(`${pkg.name}: invalid internal dependency ${name} in ${field}`);
         }

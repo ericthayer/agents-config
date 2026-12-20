@@ -30,7 +30,7 @@ Usage: agents-init [--stack react|angular|vue] [--agents copilot,claude]
   --yes, -y    Use detected/default settings without prompts
   --help, -h   Show help
 
-Install @agents-config/react, @agents-config/angular, or @agents-config/vue.
+Install @agentsconfig/react, @agentsconfig/angular, or @agentsconfig/vue.
 Existing agents-config installations continue to select React.
 Multiple installed presets require --stack or an interactive choice.
 `);

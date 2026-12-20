@@ -1,10 +1,10 @@
-# @agents-config/react
+# @agentsconfig/react
 
 React-family guidance for AI coding assistants, including the existing Next.js,
 Remix, and legacy Astro configuration options.
 
 ```sh
-npm install --save-dev @agents-config/react
+npm install --save-dev @agentsconfig/react
 npx agents-init
 npx agents-analyze
 ```

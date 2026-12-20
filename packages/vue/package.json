@@ -1,5 +1,5 @@
 {
-  "name": "@agents-config/vue",
+  "name": "@agentsconfig/vue",
   "version": "1.6.1",
   "description": "Vue configuration and skills for AI coding assistants",
   "type": "module",
@@ -18,7 +18,7 @@
     "agents-analyze": "bin/agents-analyze.js"
   },
   "dependencies": {
-    "@agents-config/core": "1.6.1"
+    "@agentsconfig/core": "1.6.1"
   },
   "files": [
     "bin/",

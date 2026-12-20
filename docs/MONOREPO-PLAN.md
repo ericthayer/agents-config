@@ -13,10 +13,10 @@ analysis, adapters, and file safety behave consistently across entry points.
 
 | Package | Responsibility | Internal dependencies |
 |---------|----------------|-----------------------|
-| `@agents-config/core` | Shared engine, neutral guidance, adapters, schema | None |
-| `@agents-config/react` | React-family preset and existing integrations | Exact matching core version |
-| `@agents-config/angular` | Angular-native preset/content | Exact matching core version |
-| `@agents-config/vue` | Vue-native preset/content | Exact matching core version |
+| `@agentsconfig/core` | Shared engine, neutral guidance, adapters, schema | None |
+| `@agentsconfig/react` | React-family preset and existing integrations | Exact matching core version |
+| `@agentsconfig/angular` | Angular-native preset/content | Exact matching core version |
+| `@agentsconfig/vue` | Vue-native preset/content | Exact matching core version |
 | `agents-config` | Supported legacy React wrappers and public assets | Exact matching React and core versions |
 
 All five share one synchronized version. The root remains the publishable legacy
@@ -28,9 +28,9 @@ React consumers without deprecation or mandatory migration.
 Install one package from the consumer application directory:
 
 ```bash
-npm install -D @agents-config/react
-# Or: npm install -D @agents-config/angular
-# Or: npm install -D @agents-config/vue
+npm install -D @agentsconfig/react
+# Or: npm install -D @agentsconfig/angular
+# Or: npm install -D @agentsconfig/vue
 npx agents-init
 npx agents-analyze
 ```
@@ -137,7 +137,7 @@ SHA-1 fallback only when integrity is absent. Only `E404` means absent; other
 registry or authentication errors fail.
 
 Publication is separate from implementation. Before a real release, establish
-ownership of the `@agents-config` npm organization and authorized publishing
+ownership of the `@agentsconfig` npm organization and authorized publishing
 access for all five packages through `NPM_TOKEN`. Manual retry requires a version
 and its exact `refs/tags/v<version>` ref, optionally a full commit SHA; see
 [retrying publication](../CONTRIBUTING.md#retrying-publication). Local asset

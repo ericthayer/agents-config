@@ -50,8 +50,8 @@ try {
     const dir = project(`consumer-${stack}`, packs, dependencies);
     if (stack === 'legacy') {
       const pkg = json(dir, 'package.json');
-      delete pkg.devDependencies['@agents-config/react'];
-      delete pkg.devDependencies['@agents-config/core'];
+      delete pkg.devDependencies['@agentsconfig/react'];
+      delete pkg.devDependencies['@agentsconfig/core'];
       fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify(pkg));
     }
     const component = expected === 'angular' ? 'src/app/example.component.ts' :
@@ -96,7 +96,7 @@ try {
     assert.equal(json(dir, '.agents-project.json').project.stack, 'vue');
     const app = path.join(dir, 'apps', 'child');
     fs.mkdirSync(app, { recursive: true });
-    fs.writeFileSync(path.join(app, 'package.json'), JSON.stringify({ dependencies: { '@agents-config/vue': '1.5.0', vue: '^3.5.0' } }));
+    fs.writeFileSync(path.join(app, 'package.json'), JSON.stringify({ dependencies: { '@agentsconfig/vue': '1.5.0', vue: '^3.5.0' } }));
     run(process.execPath, [path.join(dir, 'node_modules/.bin/agents-init'), '--yes'], app);
     assert.equal(json(app, '.agents-project.json').project.stack, 'vue');
     console.log('Multiple presets and hoisted consumer resolution verified');

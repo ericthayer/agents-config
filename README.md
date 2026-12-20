@@ -32,11 +32,11 @@ Use Node.js 18 or newer. From your application directory, install **one** preset
 
 | Stack | Install |
 |-------|---------|
-| React | `npm install -D @agents-config/react` |
-| Angular | `npm install -D @agents-config/angular` |
-| Vue 3 | `npm install -D @agents-config/vue` |
+| React | `npm install -D @agentsconfig/react` |
+| Angular | `npm install -D @agentsconfig/angular` |
+| Vue 3 | `npm install -D @agentsconfig/vue` |
 
-Existing React projects can keep `npm install -D agents-config`. All entry points provide the same `agents-init` and `agents-analyze` commands through `@agents-config/core`; the CLI binary linked by npm does not choose your stack.
+Existing React projects can keep `npm install -D agents-config`. All entry points provide the same `agents-init` and `agents-analyze` commands through `@agentsconfig/core`; the CLI binary linked by npm does not choose your stack.
 
 Scoped-package publication requires separately configured npm organization ownership and publishing authentication. These installation commands require the corresponding release to be published; implementing the workspace does not publish it.
 
@@ -153,10 +153,10 @@ This repository uses **npm workspaces**:
 
 | Package | Responsibility |
 |---------|----------------|
-| `packages/core/` (`@agents-config/core`) | Shared CLI engine, framework-neutral content, adapters, and schema |
-| `packages/react/` (`@agents-config/react`) | React-family preset and staged legacy React assets |
-| `packages/angular/` (`@agents-config/angular`) | Angular-native preset and content |
-| `packages/vue/` (`@agents-config/vue`) | Vue-native preset and content |
+| `packages/core/` (`@agentsconfig/core`) | Shared CLI engine, framework-neutral content, adapters, and schema |
+| `packages/react/` (`@agentsconfig/react`) | React-family preset and staged legacy React assets |
+| `packages/angular/` (`@agentsconfig/angular`) | Angular-native preset and content |
+| `packages/vue/` (`@agentsconfig/vue`) | Vue-native preset and content |
 | Repository root (`agents-config`) | Compatible React wrappers and existing public asset paths |
 
 The root asset inventory below describes the **legacy React source**, not the content installed for every stack. Core owns genuinely framework-neutral content under `packages/core/content/`; root instructions and skills may contain React-specific assumptions and must not be copied wholesale into Angular/Vue presets.
@@ -313,7 +313,7 @@ All five packages share one synchronized [Semantic Versioning](https://semver.or
 - **Minor** (1.0.0 → 1.1.0): New rules, skills, or agent support added
 - **Patch** (1.0.0 → 1.0.1): Bug fixes, typo corrections, clarifications
 
-Releases publish core first, then the three presets, then legacy `agents-config`. Actual publication is a separate operation requiring ownership of the `@agents-config` npm organization and authorized publishing credentials.
+Releases publish core first, then the three presets, then legacy `agents-config`. Actual publication is a separate operation requiring ownership of the `@agentsconfig` npm organization and authorized publishing credentials.
 
 ## Contributing
 

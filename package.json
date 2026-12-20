@@ -32,8 +32,8 @@
     "packages/*"
   ],
   "dependencies": {
-    "@agents-config/core": "1.6.1",
-    "@agents-config/react": "1.6.1"
+    "@agentsconfig/core": "1.6.1",
+    "@agentsconfig/react": "1.6.1"
   },
   "bin": {
     "agents-init": "bin/agents-init.js",

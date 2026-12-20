@@ -108,26 +108,26 @@ export async function resolveProject({ projectDir, stack, choose, confirmMismatc
   const config = raw ? validateConfig(raw) : null;
   const require = createRequire(path.join(dir, 'package.json'));
   const deps = { ...packageJson.dependencies, ...packageJson.devDependencies };
-  const declared = STACKS.filter(id => deps[`@agents-config/${id}`] || (id === 'react' && deps['agents-config']));
+  const declared = STACKS.filter(id => deps[`@agentsconfig/${id}`] || (id === 'react' && deps['agents-config']));
   let selected = stack ?? config?.project.stack ?? stackForFramework(config?.project.framework);
   if (!selected) {
     if (declared.length === 1) selected = declared[0];
     else if (declared.length > 1 && choose) selected = await choose(declared);
     else if (declared.length > 1) throw new Error('Multiple presets installed. Choose --stack react|angular|vue.');
-    else throw new Error('No preset declared. Install @agents-config/react, @agents-config/angular, or @agents-config/vue.');
+    else throw new Error('No preset declared. Install @agentsconfig/react, @agentsconfig/angular, or @agentsconfig/vue.');
   }
   if (!STACKS.includes(selected)) throw new Error('Invalid stack selection');
   let presetPath;
   try {
-    presetPath = require.resolve(`@agents-config/${selected}/preset`);
+    presetPath = require.resolve(`@agentsconfig/${selected}/preset`);
   } catch (error) {
     // A legacy package can have its React dependency nested rather than hoisted.
     if (error.code !== 'MODULE_NOT_FOUND' && error.code !== 'ERR_PACKAGE_PATH_NOT_EXPORTED') throw error;
     if (selected === 'react' && deps['agents-config']) {
       const legacyRequire = createRequire(require.resolve('agents-config/package.json'));
-      presetPath = legacyRequire.resolve('@agents-config/react/preset');
+      presetPath = legacyRequire.resolve('@agentsconfig/react/preset');
     } else {
-      throw new Error(`Preset not installed. Run npm install --save-dev @agents-config/${selected}`);
+      throw new Error(`Preset not installed. Run npm install --save-dev @agentsconfig/${selected}`);
     }
   }
   const { default: preset } = await import(pathToFileURL(presetPath).href);

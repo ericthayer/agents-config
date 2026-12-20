@@ -1,12 +1,12 @@
-# @agents-config/angular
+# @agentsconfig/angular
 
-Static Angular guidance composed with `@agents-config/core`. This package does
+Static Angular guidance composed with `@agentsconfig/core`. This package does
 not install Angular, scaffold an application, or add application dependencies.
 
 From an existing Angular application:
 
 ```sh
-npm install --save-dev @agents-config/angular
+npm install --save-dev @agentsconfig/angular
 npx agents-init --stack angular --dry-run
 npx agents-init --stack angular
 npx agents-analyze --stack angular
