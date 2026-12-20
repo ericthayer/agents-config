@@ -18,7 +18,7 @@ async function fixture(t) {
     await fs.writeFile(path.join(root, directory, 'package.json'), JSON.stringify(manifest));
     packages[directory] = structuredClone(manifest);
   }
-  packages['node_modules/@agents-config/core'] = { resolved: 'packages/core', link: true };
+  packages['node_modules/@agentsconfig/core'] = { resolved: 'packages/core', link: true };
   packages['node_modules/external'] = { version: '9.0.0', integrity: 'unchanged' };
   await fs.writeFile(path.join(root, 'package-lock.json'),
     JSON.stringify({ name: 'agents-config', version: '1.5.0', lockfileVersion: 3, packages }));
@@ -43,14 +43,14 @@ test('release advances every manifest, exact dependency and lock entry together'
   }
   assert.equal(lock.version, '1.6.0');
   assert.deepEqual(lock.packages['node_modules/external'], { version: '9.0.0', integrity: 'unchanged' });
-  assert.deepEqual(lock.packages['node_modules/@agents-config/core'], { resolved: 'packages/core', link: true });
+  assert.deepEqual(lock.packages['node_modules/@agentsconfig/core'], { resolved: 'packages/core', link: true });
 });
 
 test('invalid manifests or lockfiles fail before any version is written', async t => {
   const root = await fixture(t);
   const filename = path.join(root, 'packages/vue/package.json');
   const manifest = await readJson(filename);
-  manifest.dependencies['@agents-config/core'] = '^1.5.0';
+  manifest.dependencies['@agentsconfig/core'] = '^1.5.0';
   await fs.writeFile(filename, JSON.stringify(manifest));
   await assert.rejects(synchronizeVersions(root, '1.6.0'), /exact|dependency/i);
   assert.equal((await readJson(path.join(root, 'package.json'))).version, '1.5.0');
@@ -101,7 +101,7 @@ function npmError(code, spec) {
 }
 
 test('registry only treats explicit E404 as absence', async () => {
-  const artifact = { name: '@agents-config/core', version: '1.6.0', integrity: digest('core'), shasum: 'hash' };
+  const artifact = { name: '@agentsconfig/core', version: '1.6.0', integrity: digest('core'), shasum: 'hash' };
   assert.equal(await registryStatus(artifact, async () => {
     throw npmError('E404', `${artifact.name}@${artifact.version}`);
   }), 'absent');
@@ -193,7 +193,7 @@ test('publish E404 explains scope authorization and stops without publishing dep
   for (const prefix of ['npm error', 'npm ERR!']) {
     const fixture = await publishFixture(t);
     const failure = Object.assign(new Error('npm publish failed'), {
-      stderr: `${prefix} code E404\n${prefix} 404 Not Found - PUT https://registry.npmjs.org/@agents-config%2fcore - Not found`,
+      stderr: `${prefix} code E404\n${prefix} 404 Not Found - PUT https://registry.npmjs.org/@agentsconfig%2fcore - Not found`,
     });
     let tarball;
     const run = async (command, args, options) => {
@@ -203,7 +203,7 @@ test('publish E404 explains scope authorization and stops without publishing dep
       throw failure;
     };
     await assert.rejects(publishPackages({ ...fixture, version: '1.5.0', run }), error => {
-      assert.match(error.message, /@agents-config\/core@1\.5\.0 \(E404\)/);
+      assert.match(error.message, /@agentsconfig\/core@1\.5\.0 \(E404\)/);
       assert.match(error.message, /ownership.*NPM_TOKEN read\/write access to the scope/);
       assert.match(error.message, /initial publication before trusted publishing/);
       assert.equal(error.cause, failure);
@@ -227,14 +227,14 @@ test('non-E404 publish failures retain the original error', async t => {
 
 test('partial release retry skips identical versions and resumes in dependency order', async t => {
   const fixture = await publishFixture(t);
-  fixture.failOn('@agents-config/angular');
+  fixture.failOn('@agentsconfig/angular');
   await assert.rejects(publishPackages({ ...fixture, version: '1.5.0' }), /interrupted/);
   assert.equal(fixture.published.size, 2);
   fixture.failOn(undefined);
   fixture.calls.length = 0;
   await publishPackages({ ...fixture, version: '1.5.0' });
   assert.deepEqual(fixture.calls.filter(call => call.startsWith('publish:')),
-    ['publish:@agents-config/angular', 'publish:@agents-config/vue', 'publish:agents-config']);
+    ['publish:@agentsconfig/angular', 'publish:@agentsconfig/vue', 'publish:agents-config']);
   fixture.calls.length = 0;
   await publishPackages({ ...fixture, version: '1.5.0' });
   assert.ok(fixture.calls.every(call => !call.startsWith('publish:')));
@@ -242,7 +242,7 @@ test('partial release retry skips identical versions and resumes in dependency o
 
 test('retrying an older partial release never downgrades latest tags', async t => {
   const fixture = await publishFixture(t);
-  fixture.failOn('@agents-config/angular');
+  fixture.failOn('@agentsconfig/angular');
   await assert.rejects(publishPackages({ ...fixture, version: '1.5.0' }), /interrupted/);
   for (const pkg of releasePackages) fixture.latest.set(pkg.name, '1.7.0');
   fixture.failOn(undefined);
@@ -253,7 +253,7 @@ test('retrying an older partial release never downgrades latest tags', async t =
 });
 
 test('latest preflight accepts absent/equal/older tags but rejects outages and malformed tags', async () => {
-  const artifact = { name: '@agents-config/core', version: '1.10.0' };
+  const artifact = { name: '@agentsconfig/core', version: '1.10.0' };
   await assertNotSuperseded(artifact, async () => { throw npmError('E404', artifact.name); });
   await assertNotSuperseded(artifact, async () => {
     throw Object.assign(new Error('npm E404'), {

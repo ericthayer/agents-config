@@ -162,7 +162,7 @@ export function buildPlan(project, options = {}) {
       .map(entry => `- [${entry.relativePath.slice(8)}](${link(file, entry.relativePath)})`).join('\n');
     const values = {
       AGENT: AGENTS[id].name, PROJECT_NAME: markdown(config.project.name),
-      PACKAGE_NAME: `@agents-config/${stack}`, FRAMEWORK: markdown(preset.frameworks[framework]),
+      PACKAGE_NAME: `@agentsconfig/${stack}`, FRAMEWORK: markdown(preset.frameworks[framework]),
       STYLING: markdown(styling), DATABASE: markdown(database),
       GUIDELINES_PATH: link(file, '.agents/AGENTS.md'),
       RULES_LIST: list('rules'), SKILLS_LIST: list('skills'), INSTRUCTIONS_LIST: list('instructions')

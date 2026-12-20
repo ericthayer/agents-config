@@ -18,7 +18,7 @@ function consumer(t, stack, { dependencies = {}, framework = stack, version = '1
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agents-analysis-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({
-    name: 'fixture', dependencies: { [`@agents-config/${stack}`]: '1.5.0', ...dependencies },
+    name: 'fixture', dependencies: { [`@agentsconfig/${stack}`]: '1.5.0', ...dependencies },
   }));
   if (workspacePresets) {
     fs.symlinkSync(path.join(repo, 'node_modules'), path.join(dir, 'node_modules'), 'dir');
@@ -29,10 +29,10 @@ function consumer(t, stack, { dependencies = {}, framework = stack, version = '1
       angular: { angular: 'Angular' },
       vue: { vue: 'Vue' },
     })) {
-      const presetDir = path.join(dir, 'node_modules/@agents-config', id);
+      const presetDir = path.join(dir, 'node_modules/@agentsconfig', id);
       fs.mkdirSync(presetDir, { recursive: true });
       fs.writeFileSync(path.join(presetDir, 'package.json'), JSON.stringify({
-        name: `@agents-config/${id}`, type: 'module', exports: { './preset': './preset.js' },
+        name: `@agentsconfig/${id}`, type: 'module', exports: { './preset': './preset.js' },
       }));
       fs.writeFileSync(path.join(presetDir, 'preset.js'), `export default ${JSON.stringify({
         id, root: presetDir, frameworks, rules: [], skills: [], instructions: [], features: {},

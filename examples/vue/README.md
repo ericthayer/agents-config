@@ -6,7 +6,7 @@ and satisfy any newer Node requirement imposed by your application's tooling.
 This example is for Vue, **not Nuxt**.
 
 ```bash
-npm install -D @agents-config/vue
+npm install -D @agentsconfig/vue
 npx agents-init --stack vue --yes --agents copilot,claude
 npx agents-analyze --stack vue --report
 ```

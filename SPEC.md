@@ -9,7 +9,7 @@ composed with framework-neutral guidance and a shared CLI engine. Existing
 ## Consumer interface
 
 ```sh
-npm install --save-dev @agents-config/angular
+npm install --save-dev @agentsconfig/angular
 npx agents-init
 npx agents-analyze
 npx agents-init --stack angular --dry-run
@@ -41,10 +41,10 @@ version with exact internal dependencies:
 
 | Package | Dependencies | Owns |
 | --- | --- | --- |
-| `@agents-config/core` | None | Engine, neutral guidance, adapters, schema |
-| `@agents-config/react` | Core | React-family preset and existing integrations |
-| `@agents-config/angular` | Core | Angular preset/content |
-| `@agents-config/vue` | Core | Vue preset/content |
+| `@agentsconfig/core` | None | Engine, neutral guidance, adapters, schema |
+| `@agentsconfig/react` | Core | React-family preset and existing integrations |
+| `@agentsconfig/angular` | Core | Angular preset/content |
+| `@agentsconfig/vue` | Core | Vue preset/content |
 | `agents-config` | React, Core | Legacy wrappers and existing public assets |
 
 Core exports `./init`, `./analyze`, and `./project`. Preset packages export

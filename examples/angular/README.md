@@ -5,7 +5,7 @@ application workspace directory when dependencies are hoisted. Node.js >=18 is
 required by agents-config; also satisfy your Angular version's Node requirements.
 
 ```bash
-npm install -D @agents-config/angular
+npm install -D @agentsconfig/angular
 npx agents-init --stack angular --yes --agents copilot,claude
 npx agents-analyze --stack angular --report
 ```

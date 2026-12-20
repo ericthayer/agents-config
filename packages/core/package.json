@@ -1,5 +1,5 @@
 {
-  "name": "@agents-config/core",
+  "name": "@agentsconfig/core",
   "version": "1.6.1",
   "description": "Shared AI agent configuration engine and framework-neutral guidance",
   "type": "module",

@@ -152,8 +152,8 @@ manifests, exact internal dependencies, and the npm v3 lockfile. An explicit job
 calls the reusable `.github/workflows/publish.yml`; publishing does not depend on
 release or tag events.
 
-Publish in dependency order: `@agents-config/core`, then
-`@agents-config/react`, `@agents-config/angular`, and `@agents-config/vue`, then
+Publish in dependency order: `@agentsconfig/core`, then
+`@agentsconfig/react`, `@agentsconfig/angular`, and `@agentsconfig/vue`, then
 `agents-config`. The publishing workflow serializes invocations and verifies
 artifact identity before accepting an already-published version on retry.
 Before publishing missing artifacts, it rejects retries superseded by a newer
@@ -161,7 +161,7 @@ Before publishing missing artifacts, it rejects retries superseded by a newer
 Registry and authentication errors must fail visibly.
 
 Implementation, local packing, and tests do **not** publish packages. Actual
-publication separately requires ownership of the `@agents-config` npm
+publication separately requires ownership of the `@agentsconfig` npm
 organization and publishing authorization for every package, including legacy
 `agents-config`. Keep the legacy React package supported; do not deprecate it.
 
@@ -184,7 +184,7 @@ publishers configured, the `NPM_TOKEN` secret is not required.
 For initial publication of packages that do not yet exist on npm, or as a
 token-based fallback, set the repository's `NPM_TOKEN` secret to an unexpired
 **granular access token** with read/write access to all five packages (including
-the `@agents-config` scope) and **Bypass 2FA** enabled. Package publishing
+the `@agentsconfig` scope) and **Bypass 2FA** enabled. Package publishing
 settings must allow token-based publishing with that bypass; a policy requiring
 2FA and disallowing tokens cannot use this fallback. A token without the bypass
 causes `npm publish` to fail with `EOTP` in non-interactive Actions jobs.
@@ -194,13 +194,13 @@ trusted publishers. Do not add an OTP to workflow files or disable account 2FA.
 #### First publication of the scoped packages
 
 An existing `agents-config` release (such as `1.5.0`) does not establish ownership
-of the separate npm `@agents-config` organization or authorize its packages.
+of the separate npm `@agentsconfig` organization or authorize its packages.
 Before retrying a release that introduces the scoped packages:
 
 1. Create or confirm ownership of the npm `agents-config` organization and ensure
    the account issuing the token can create and publish packages in that scope.
 2. Configure the granular token's **Packages and scopes** permissions with
-   **Read and write** access to the entire `@agents-config` scope, including new
+   **Read and write** access to the entire `@agentsconfig` scope, including new
    packages, plus the existing unscoped `agents-config` package. Access only to
    the legacy package is insufficient; organization-management permissions alone
    do not grant package publishing access.

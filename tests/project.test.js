@@ -44,7 +44,7 @@ test('legacy installation defaults to React regardless of bin owner', async t =>
 });
 
 test('multiple declared presets require selection, then honor persisted config', async t => {
-  const projectDir = consumer(t, { '@agents-config/react': '1.5.0', '@agents-config/vue': '1.5.0' });
+  const projectDir = consumer(t, { '@agentsconfig/react': '1.5.0', '@agentsconfig/vue': '1.5.0' });
   await assert.rejects(resolveProject({ projectDir }), /Multiple presets/);
   assert.equal((await resolveProject({ projectDir, stack: 'react' })).stack, 'react');
   fs.writeFileSync(path.join(projectDir, '.agents-project.json'), JSON.stringify({
@@ -54,7 +54,7 @@ test('multiple declared presets require selection, then honor persisted config',
 });
 
 test('dependency mismatch and unsupported Nuxt fail unattended', async t => {
-  const projectDir = consumer(t, { '@agents-config/react': '1.5.0', vue: '^3.5' });
+  const projectDir = consumer(t, { '@agentsconfig/react': '1.5.0', vue: '^3.5' });
   await assert.rejects(resolveProject({ projectDir }), /Detected vue/);
   assert.equal((await resolveProject({ projectDir, confirmMismatch: async () => true })).stack, 'react');
 });
@@ -76,7 +76,7 @@ test('preset frameworks must belong to the selected stack family', () => {
 });
 
 test('malformed consumer package metadata fails at the file boundary', async t => {
-  const projectDir = consumer(t, { '@agents-config/react': '1.5.0' });
+  const projectDir = consumer(t, { '@agentsconfig/react': '1.5.0' });
   fs.writeFileSync(path.join(projectDir, 'package.json'), JSON.stringify({ name: 42 }));
   await assert.rejects(resolveProject({ projectDir }), /package.json name/);
   fs.writeFileSync(path.join(projectDir, 'package.json'), JSON.stringify({ dependencies: [] }));
@@ -84,7 +84,7 @@ test('malformed consumer package metadata fails at the file boundary', async t =
 });
 
 test('resolved consumers without package names can generate and retain local rules', async t => {
-  const projectDir = consumer(t, { '@agents-config/react': '1.5.0' });
+  const projectDir = consumer(t, { '@agentsconfig/react': '1.5.0' });
   const resolved = await resolveProject({ projectDir });
   assert.equal(buildPlan(resolved).config.project.name, path.basename(projectDir));
   fs.mkdirSync(path.join(projectDir, '.agents/rules'), { recursive: true });

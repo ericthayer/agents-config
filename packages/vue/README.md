@@ -1,12 +1,12 @@
-# @agents-config/vue
+# @agentsconfig/vue
 
-Static Vue 3 guidance composed with `@agents-config/core`. This package does not
+Static Vue 3 guidance composed with `@agentsconfig/core`. This package does not
 install Vue, generate an application, or add application dependencies.
 
 From an existing Vue application:
 
 ```sh
-npm install --save-dev @agents-config/vue
+npm install --save-dev @agentsconfig/vue
 npx agents-init --stack vue --dry-run
 npx agents-init --stack vue
 npx agents-analyze --stack vue

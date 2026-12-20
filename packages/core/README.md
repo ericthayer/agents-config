@@ -1,4 +1,4 @@
-# @agents-config/core
+# @agentsconfig/core
 
 Shared CLI engine and framework-neutral guidance for the configuration presets.
 Core is consumed by a preset package; it does not select a component model,
