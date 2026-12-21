@@ -172,10 +172,9 @@ instead of a long-lived token. For **each of the five packages**, configure a
 GitHub Actions trusted publisher in its npm settings with owner `ericthayer`,
 repository `agents-config`, and permission to publish directly. Use workflow
 filename `release.yml` for automatic releases: npm checks the **calling**
-workflow when a reusable workflow is invoked. For a direct manual retry, use
-`publish.yml` instead. npm allows one trusted publisher per package, so switch
-the configured filename before using the other entry point, then restore it
-afterward. No GitHub environment is used.
+workflow when a reusable workflow is invoked. For a direct manual retry, add a separate trusted publisher for `publish.yml`.
+[npm supports up to 10 trusted publisher configurations per package](https://docs.npmjs.com/trusted-publishers/#managing-trusted-publisher-configurations),
+so you can keep both workflows configured. No GitHub environment is used.
 
 Both publish jobs grant `id-token: write`, and the publishing workflow installs
 a pinned npm version supporting OIDC (npm 11.5.1 or later). With trusted
@@ -197,8 +196,10 @@ An existing `agents-config` release (such as `1.5.0`) does not establish ownersh
 of the separate npm `@agentsconfig` organization or authorize its packages.
 Before retrying a release that introduces the scoped packages:
 
-1. Create or confirm ownership of the npm `agents-config` organization and ensure
-   the account issuing the token can create and publish packages in that scope.
+1. Confirm ownership of the npm `agentsconfig` organization (the unhyphenated
+   `@agentsconfig` scope). If it does not exist and the name is available,
+   create that organization. Confirm that the publishing account can create and
+   publish packages under the scope.
 2. Configure the granular token's **Packages and scopes** permissions with
    **Read and write** access to the entire `@agentsconfig` scope, including new
    packages, plus the existing unscoped `agents-config` package. Access only to
@@ -207,7 +208,10 @@ Before retrying a release that introduces the scoped packages:
 3. Enable **Bypass 2FA**, replace the GitHub repository's `NPM_TOKEN` secret with
    that token, and retry **Publish to npm** for the original release version.
 4. After the packages exist, configure their trusted publishers as described
-   above.
+   above. If you choose [staged publishing](https://docs.npmjs.com/staged-publishing/)
+   instead, use a staging-capable flow and approve the staged versions in npm.
+   The current **Publish to npm** workflow runs `npm publish`; a stage-only
+   permission does not authorize it.
 
 A registry `GET` returning package-not-found can be expected before initial
 publication. An `E404` on the publish **PUT**, however, is a failed publication,
@@ -244,6 +248,12 @@ the local artifact; SHA-1 is a fallback only when integrity is absent. Only
 `E404` means a version is absent. Identity mismatches, authentication failures,
 and other registry errors stop publication; do not bypass them or overwrite a
 release tag to force a retry.
+
+After publishing, confirm that the exact release version of all five packages
+resolves on the public npm registry. Then verify pinned installs of
+`@agentsconfig/angular` and the unscoped `agents-config` in separate clean
+consumer projects. A GitHub release or a workspace install does not prove
+that either works from npm.
 
 ## Reporting Issues and Conduct
 
